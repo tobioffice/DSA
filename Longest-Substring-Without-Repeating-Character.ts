@@ -2,15 +2,20 @@ function lengthOfLongestSubstring(s: string): number {
   let res = 0;
   let l = 0;
 
-  const charSet = new Set();
+  const indexMap = new Map();
 
   for (let i = 0; i < s.length; i++) {
-    while (charSet.has(s[i])) {
-      charSet.delete(s[l]);
-      l++;
+    const char = s[i];
+
+    if (indexMap.has(char) && indexMap.get(char) >= l) {
+      l = indexMap.get(char) + 1;
     }
-    charSet.add(s[i]);
-    res = Math.max(res, i - l + 1);
+
+    indexMap.set(char, i);
+
+    const substrsize = i - l + 1;
+
+    if (substrsize > res) res = substrsize;
   }
 
   return res;
