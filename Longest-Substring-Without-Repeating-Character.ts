@@ -2,16 +2,16 @@ function lengthOfLongestSubstring(s: string): number {
   let res = 0;
   let l = 0;
 
-  const indexMap = new Map();
+  const indexmaparray = new Int32Array(128).fill(-1);
 
   for (let i = 0; i < s.length; i++) {
-    const char = s[i];
+    const code = s.charCodeAt(i);
 
-    if (indexMap.has(char) && indexMap.get(char) >= l) {
-      l = indexMap.get(char) + 1;
+    if (indexmaparray[code] >= l) {
+      l = indexmaparray[code] + 1;
     }
 
-    indexMap.set(char, i);
+    indexmaparray[code] = i;
 
     const substrsize = i - l + 1;
 
@@ -20,3 +20,7 @@ function lengthOfLongestSubstring(s: string): number {
 
   return res;
 }
+
+const s = "ynyo";
+
+console.log(lengthOfLongestSubstring(s));
